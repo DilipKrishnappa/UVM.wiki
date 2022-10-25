@@ -89,3 +89,156 @@ Important Notes:
 
 * A message with the Verbosity level UVM_NONE cannot be disabled.
 * Verbosity level cannot filter out the uvm_fatal, uvm_error & uvm_warning.    
+-------
+We can set the Verbosity level of a uvm_component individually or hierarchically using following commands:
+
+command:  
+`class_handle_name.set_report_verbosity_level(UVM_HIGH);`  
+Example:  
+`env.set_report_verbosity_level_hier(UVM_FULL);`  
+
+Example.3: To set the verbosity level of uvm_component and print the statements
+
+            //Access the all uvm macros
+            `include "uvm_macros.svh"
+           //Access the uvm package i.e uvm class
+            import uvm_pkg::*;
+   
+            //component class
+           class driver extends uvm_driver;
+
+           //factory registration
+           `uvm_component_utils(driver); 
+
+          //All component in the uvm base class as default constructor expecting two arguments
+          function new(string name = "", uvm_component parent);
+          super.new(name,parent);
+           endfunction
+
+        //Build phase responsible for building all the lower level components, execute in bottom-up manner
+         virtual function void build_phase(uvm_phase phase);
+         super.build_phase(phase);
+         endfunction 
+  
+        //run phase execute in the parallel run phase comes under task
+        task run_phase(uvm_phase phase);
+        super.run_phase(phase);
+   
+       //start of test sequence
+       phase.raise_objection(this);
+  
+       $display("[%0t] \t Default verbosity level of uvm is %0d",$time,UVM_MEDIUM);
+       #1;
+      `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_NONE); //lowest then UVM_DEFAULT will be print
+       #2;
+       `uvm_info("DRV", "verbosity level is uvm low i.e 0", UVM_LOW);
+       #3;
+      `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_MEDIUM);
+       #4;
+     `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_HIGH);
+      #5;
+     `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_FULL);
+      #6;
+      `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_DEBUG);
+   
+        //end of test sequence
+       phase.drop_objection(this);
+       endtask 
+       endclass
+
+      module tb;
+     //class handle
+      driver drv;
+    initial begin
+
+    //Here we creating the object, using factory overriding
+     drv = driver::type_id::create("drv",null);
+
+    //TO KNOW THE UVM_DEFAULT VEROSITY LEVEL
+    //$display("Default verbosity level of uvm is %0d",drv.get_report_verbosity_level());
+     //TO SET THE UVM VERBOSITY LEVEL 
+    drv.set_report_verbosity_level(UVM_DEBUG);
+    run_test();
+  end
+endmodule
+
+OUTPUT:
+
+
+
+Github lab code link:
+
+Github output link:
+
+--------
+To Know the default value of the UVM_verbosity_level we use the below command 
+Command:
+`class_handle.get_report_verbosity_level()`  
+Example:  
+`drv.get_report_verbosity_level()`  
+
+Example.4: To get the UVM Default verbosity level of uvm_component and print the statements
+
+            //Access the all uvm macros
+            `include "uvm_macros.svh"
+           //Access the uvm package i.e uvm class
+            import uvm_pkg::*;
+   
+            //component class
+           class driver extends uvm_driver;
+
+           //factory registration
+           `uvm_component_utils(driver); 
+
+          //All component in the uvm base class as default constructor expecting two arguments
+          function new(string name = "", uvm_component parent);
+          super.new(name,parent);
+           endfunction
+
+        //Build phase responsible for building all the lower level components, execute in bottom-up manner
+         virtual function void build_phase(uvm_phase phase);
+         super.build_phase(phase);
+         endfunction 
+  
+        //run phase execute in the parallel run phase comes under task
+        task run_phase(uvm_phase phase);
+        super.run_phase(phase);
+   
+       //start of test sequence
+       phase.raise_objection(this);
+  
+       $display("[%0t] \t Default verbosity level of uvm is %0d",$time,UVM_MEDIUM);
+       #1;
+      `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_NONE); //lowest then UVM_DEFAULT will be print
+       #2;
+       `uvm_info("DRV", "verbosity level is uvm low i.e 0", UVM_LOW);
+       #3;
+      `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_MEDIUM);
+       #4;
+     `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_HIGH);
+      #5;
+     `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_FULL);
+      #6;
+      `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_DEBUG);
+   
+        //end of test sequence
+       phase.drop_objection(this);
+       endtask 
+       endclass
+
+      module tb;
+     //class handle
+      driver drv;
+    initial begin
+
+    //Here we creating the object, using factory overriding
+     drv = driver::type_id::create("drv",null);
+
+    //TO KNOW THE UVM_DEFAULT VEROSITY LEVEL
+    //$display("Default verbosity level of uvm is %0d",drv.get_report_verbosity_level());
+     
+    run_test();
+    end
+     endmodule
+
+
