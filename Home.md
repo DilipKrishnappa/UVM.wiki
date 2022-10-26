@@ -93,9 +93,9 @@ Important Notes:
 We can set the Verbosity level of a uvm_component individually or hierarchically using following commands:
 
 command:  
-`class_handle_name.set_report_verbosity_level(UVM_HIGH);`  
+`class_handle_name.set_report_verbosity_level(UVM_VERBOSITY);`  
 Example:  
-`env.set_report_verbosity_level_hier(UVM_FULL);`  
+`env.set_report_verbosity_level(UVM_HIGH);`  
 
 Example.3: To set the verbosity level of uvm_component and print the statements
 
