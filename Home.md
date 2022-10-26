@@ -134,27 +134,27 @@ Example.3:To set the verbosity level of uvm_component and print the statements.h
            $display("");
            #1;
           //The verbosity level lowest then UVM_DEFAULT VERBOSITY will be printed
-         `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_NONE);
+         `uvm_info("DILIP", $sformatf("[UVM_NONE]value of d is %0d",d), UVM_NONE);
            $display("");
           #2;
           //The verbosity level lowest then UVM_DEFAULT VERBOSITY will be printed
-          `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_LOW);
+          `uvm_info("DILIP", $sformatf("[UVM_LOW]value of d is %0d",d), UVM_LOW);
            $display("");
            #3;
           //The verbosity level lowest then UVM_DEFAULT VERBOSITY will be printed
-          `uvm_info("DILIP", $sformatf("value of d is %0d", d),UVM_MEDIUM);
+          `uvm_info("DILIP", $sformatf("[UVM_MEDIUM]value of d is %0d", d),UVM_MEDIUM);
            $display("");
            #4;
           //The verbosity level higher then the UVM_DEFAULT VERBOSITY then it will not printed
-          `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_HIGH);
+          `uvm_info("DILIP", $sformatf("[UVM_HIGH]value of d is %0d",d), UVM_HIGH);
            $display("");
            #5;
          //The verbosity level higher then the UVM_DEFAULT VERBOSITY then it will not printed
-         `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_FULL);
+         `uvm_info("DILIP", $sformatf("[UVM_FULL]value of d is %0d",d), UVM_FULL);
           $display("");
          #6;
          //The verbosity level higher then the UVM_DEFAULT VERBOSITY then it will not printed
-         `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_DEBUG);
+         `uvm_info("DILIP", $sformatf("[UVM_DEBUG]value of d is %0d",d), UVM_DEBUG);
          $display("");
 
      //end of test sequence
@@ -183,9 +183,9 @@ Example.3:To set the verbosity level of uvm_component and print the statements.h
 
 **output:**  
 
-Here in the given below figure shows the output for setting the versobite level. The verbosite level is set by using set_report_verbosity_level(UVM_DEBUG). so that all verbosite level are displayed the verbosity level is only used for `uvm_info severity.  
+Here in the given below figure shows the output for setting the versobite level. The verbosite level is set by using set_report_verbosity_level(UVM_DEBUG). so that all verbosite level are displayed. the verbosity level is only used for `uvm_info severity.  
 
-![Example6](https://user-images.githubusercontent.com/110412474/198113497-c898a93a-cfaa-4f43-b13c-ead1402728e6.JPG)
+![example7](https://user-images.githubusercontent.com/110412474/198115928-d0bf0a51-3101-4c2c-9357-8a73341aac9a.JPG)
        
                                             Fig.3: shows the output of verbosite level
   
