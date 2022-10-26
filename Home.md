@@ -1,4 +1,4 @@
-**UVM_Verbosity**  
+# UVM_Verbosity  
 In UVM there are multiple levels of verbosity. such as UVM_NONE, UVM_LOW, UVM_MEDIUM (Default), UVM_HIGH, UVM_FULL, UVM_DEBUG. The default Verbosity is UVM_MEDIUM.In case of default Verbosity level i.e. UVM_MEDIUM, any messages with UVM_HIGH or above are filtered out.  
 
 |SL.NO | verbosity_level | Verbosity_default_value | Description |
@@ -10,6 +10,8 @@ In UVM there are multiple levels of verbosity. such as UVM_NONE, UVM_LOW, UVM_ME
 |5.| UVM_FULL | 400 | The Verbosity configuration is printed if it is UVM_FULL and above i.e all above Verbose level  |
 |6.| UVM_DEBUG | 500 | The Verbosity configuration is printed if it is UVM_DEBUG and above i.e all above verbose level  |
 
+                                  Table1: UVM VERBOSITY LEVEL
+                       
 Example1: In this example we use simple module with verbosity level include the uvm macros and importing uvm_pkg i.e all uvm class.  
 
 **code snippet:**
@@ -35,9 +37,13 @@ Example1: In this example we use simple module with verbosity level include the 
             end:B1  
             endmodule      
 
-OUTPUT:
+**OUTPUT:**  
+Here in the below figure shows the output for the different verbosity level
+
+![Example1 uvm verbosity](https://user-images.githubusercontent.com/110412474/198015174-0e3ca2d2-16af-4ef3-a20a-aa21d4773bf8.JPG)
 
 
+                                   Fig.1: output of verbosity level using simple module block
 
 
 
@@ -72,8 +78,12 @@ Example2: In this example we use simple module with Verbosity values, include th
             end:B1  
             endmodule      
 
-OUTPUT:
+**OUTPUT:**  
+Here, in this figure we know that we can also pass the default verbosity level values instead of using uvm verbosity level.
 
+![Example2](https://user-images.githubusercontent.com/110412474/198015360-05f5d753-c901-4e54-bbb1-c0a305dcaf45.JPG)
+                        
+                          Fig.2: output of verbosity level values using simple module
 
 
 
@@ -157,12 +167,15 @@ Example.3: To set the verbosity level of uvm_component and print the statements
      //TO SET THE UVM VERBOSITY LEVEL 
     drv.set_report_verbosity_level(UVM_DEBUG);
     run_test();
-  end
-endmodule
+    end
+    endmodule
 
-OUTPUT:
+**OUTPUT:**  
+Here, in the below figure shows the output for verbosity level where we set the level of verbosity, the run_test(); will give the UVM_report about severity, the verbosity level is used only for `uvm_info. if we do not set verbosity level it will by default execute the statement which is equal to UVM_MEDIUM and above verbosity levels 
 
+![Example3](https://user-images.githubusercontent.com/110412474/198015622-525020d5-e973-47ca-8c0b-552e8d42d3ba.JPG)
 
+                                       Fig.3: Shows the output for setting the verbosity level
 
 Github lab code link:
 
@@ -241,9 +254,12 @@ Example.4: To get the UVM Default verbosity level of uvm_component and print the
       end
       endmodule
 
-OUTPUT:
+**OUTPUT:**  
+Here, in the below figure shows the output for default verbosity level of uvm. it will print or gives the information about the statement whose verbosity level is equal to or less than UVM_MEDIUM. To know the default verbosity in the uvm will use a command `drv.get_report_verbosity_level()`. The run_test() will give the UVM_REPORT details.
 
+![Example4](https://user-images.githubusercontent.com/110412474/198015719-f54753fa-3593-4f18-a2ec-337d689a0e96.JPG)
 
+                                      Fig.4: Shows the output for getting the default verbosity level
 
 Github lab code link:
 
