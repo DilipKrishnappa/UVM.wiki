@@ -127,7 +127,6 @@ Example.3: To set the verbosity level of uvm_component and print the statements
        //start of test sequence
        phase.raise_objection(this);
   
-       $display("[%0t] \t Default verbosity level of uvm is %0d",$time,UVM_MEDIUM);
        #1;
       `uvm_info("DRV", "verbosity level is uvm none i.e 0", UVM_NONE); //lowest then UVM_DEFAULT VERBOSITY will be printed
        #2;
@@ -207,7 +206,6 @@ Example.4: To get the UVM Default verbosity level of uvm_component and print the
        phase.raise_objection(this);
   
        $display("[%0t] \t Default verbosity level of uvm is %0d",$time,UVM_MEDIUM); //lowest then UVM_DEFAULT VERBOSITY will be printed
-       #2;
        #1;
       `uvm_info("DRV", "verbosity level is uvm none i.e 100", UVM_NONE); //lowest then UVM_DEFAULT VERBOSITY will be printed
        #3;
