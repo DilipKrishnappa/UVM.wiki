@@ -233,9 +233,9 @@ Example.4: To get the UVM Default verbosity level of uvm_component and print the
 
     //Here we creating the object, using factory overriding
      drv = driver::type_id::create("drv",null);
-
-    //TO KNOW THE UVM_DEFAULT VEROSITY LEVEL
-    $display("Default verbosity level of uvm is %0d",drv.get_report_verbosity_level());
+  
+    //To Know the UVM_DEFAULT_VERBOSITE VALUE
+    void'(drv.get_report_verbosity_level());
      
       run_test();
       end
