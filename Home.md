@@ -107,7 +107,94 @@ command:
 Example:  
 `env.set_report_verbosity_level(UVM_HIGH);`  
 
-Example.3: To set the verbosity level of uvm_component and print the statements
+Example.3:To set the verbosity level of uvm_component and print the statements.here in this code we not used any phases so the uvm_report is not generated.
+ **code snippet:** 
+   
+             //Access the uvm macros
+             `include "uvm_macros.svh"
+             // Access the uvm package i.e uvm class
+              import uvm_pkg::*;
+
+            //component class
+            class dilip extends uvm_driver;
+
+            rand bit[3:0] d;
+           //factory registration
+           `uvm_component_utils(dilip);
+
+            //All component in the uvm base class as default constructor expecting two arguments
+            function new(string name = "", uvm_component parent);
+            super.new(name,parent);
+            endfunction
+
+            task display();
+           //start of test sequence
+           $display("");
+           $display("[%0t] \t Default verbosity level of uvm is %0d[UVM_MEDIUM]",$time,UVM_MEDIUM);
+           $display("");
+           #1;
+          //The verbosity level lowest then UVM_DEFAULT VERBOSITY will be printed
+         `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_NONE);
+           $display("");
+          #2;
+          //The verbosity level lowest then UVM_DEFAULT VERBOSITY will be printed
+          `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_LOW);
+           $display("");
+           #3;
+          //The verbosity level lowest then UVM_DEFAULT VERBOSITY will be printed
+          `uvm_info("DILIP", $sformatf("value of d is %0d", d),UVM_MEDIUM);
+           $display("");
+           #4;
+          //The verbosity level higher then the UVM_DEFAULT VERBOSITY then it will not printed
+          `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_HIGH);
+           $display("");
+           #5;
+         //The verbosity level higher then the UVM_DEFAULT VERBOSITY then it will not printed
+         `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_FULL);
+          $display("");
+         #6;
+         //The verbosity level higher then the UVM_DEFAULT VERBOSITY then it will not printed
+         `uvm_info("DILIP", $sformatf("value of d is %0d",d), UVM_DEBUG);
+         $display("");
+
+     //end of test sequence
+       endtask
+       endclass
+
+      module tb;
+
+     //class handle 
+       dilip dk;
+
+      initial begin:B1
+                   
+      //Here we creating the object, using factory overriding
+      dk = dilip::type_id::create("dk",null);
+
+      //TO SET THE UVM VEROSITY LEVEL
+      dk.set_report_verbosity_level(UVM_DEBUG);
+     //object.randomize();
+      void'(dk.randomize());
+     //object.method
+      dk.display();
+     end:B1
+
+     endmodule:tb
+
+**output:**  
+
+Here in the given below figure shows the output for setting the versobite level. The verbosite level is set by using set_report_verbosity_level(UVM_DEBUG). so that all verbosite level are displayed the verbosity level is only used for `uvm_info severity.  
+
+![Example6](https://user-images.githubusercontent.com/110412474/198113497-c898a93a-cfaa-4f43-b13c-ead1402728e6.JPG)
+       
+                                            Fig.3: shows the output of verbosite level
+  
+github code link:
+
+github output link:
+
+-------
+Example.4: To set the verbosity level of uvm_component and print the statements
 
             //Access the all uvm macros
             `include "uvm_macros.svh"
@@ -175,7 +262,7 @@ Here, in the below figure shows the output for verbosity level where we set the 
 
 ![Example3](https://user-images.githubusercontent.com/110412474/198015622-525020d5-e973-47ca-8c0b-552e8d42d3ba.JPG)
 
-                                       Fig.3: Shows the output for setting the verbosity level
+                                       Fig.4: Shows the output for setting the verbosity level
 
 Github lab code link:
 
@@ -188,7 +275,7 @@ Command:
 Example4:    
 `drv.get_report_verbosity_level()`  
 
-Example.4: To get the UVM Default verbosity level of uvm_component and print the statements
+Example.5: To get the UVM Default verbosity level of uvm_component and print the statements
 
             //Access the all uvm macros
             `include "uvm_macros.svh"
@@ -259,7 +346,7 @@ Here, in the below figure shows the output for default verbosity level of uvm. i
 
 ![Example4](https://user-images.githubusercontent.com/110412474/198015719-f54753fa-3593-4f18-a2ec-337d689a0e96.JPG)
 
-                                      Fig.4: Shows the output for getting the default verbosity level
+                                      Fig.5: Shows the output for getting the default verbosity level
 
 Github lab code link:
 
