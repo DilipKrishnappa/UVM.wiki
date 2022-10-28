@@ -17,4 +17,29 @@ The below Fig.1 & fig.2 show the Transaction Exchange flow between the component
  
                                              Fig.2: Flow of Transactions between Sequencer,Driver and DUT.
 
-* The Driver class contains the TLM port called uvm_seq_item_pull_port is connected to the uvm_seq_item_pull_Export called sequencer Both are connected in the run phase of **UVM_AGENT**. The driver can use the TLM function to get the next item from the Sequencer when it is required
+* The Driver class contains the TLM port called uvm_seq_item_pull_port is connected to the uvm_seq_item_pull_Export called sequencer Both are connected in the run phase of **UVM_AGENT**. The driver can use the TLM function to get the next item from the Sequencer when it is required.
+
+**Sequencer side operation:**
+
+1.Creating the “transaction item” with the declared handle using factory mechanism.
+
+2. Calling “start_item(<transaction_item_handle>)“. This call blocks the Sequencer till it grants the Sequence and transaction access to the Driver.
+
+3. Randomizing the transaction OR randomizing the transaction with in-line constraints. Now the transaction is ready to be used by the Driver.
+
+4. Calling “finish_item(<transaction_item_handle>)“. This call which is blocking in nature waits till Driver transfer the protocol related transaction 
+   data.
+
+* These are the operational steps from a Sequence which we want to execute using a Sequencer that is connected to a Driver inside an **Agent** component. Whole of this process is shown in the Figure 1 & Figure 2 above.
+
+**Driver side operation:**
+
+1. Declaring the “transaction item” with a handle.  
+
+2. Calling the “get_next_item(<transaction_item_handle>)“. Default transaction_handle is “req”. “get_next_item()” blocks the processing until the “req” transaction object is available in the sequencer request FIFO & later “get_next_item” returns with the pointer of the “req” object.
+
+3. Next, Driver completes its side protocol transfer while working with the virtual interface.   
+
+4. Calling the “item_done()” OR “item_done(rsp)“. It indicates to the sequencer the completion of the process. “item_done” is a non-blocking call & can be processed with an argument or without an argument. If a response is expected by the Sequencer/Sequence then item_done(rsp) is called. It results in Sequencer response FIFO is updated with the “rsp” object handle. 
+
+* when multiple sequences try to access a single driver, the sequencer that is executing the sequences, schedules them in certain order called as Arbitration based on the sequence priority. Based on that the sequencer can grant driver access to the certain sequences.
