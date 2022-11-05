@@ -19,6 +19,17 @@ In the Example.1 shown below, the **uvm_hdl_check_path** function will check the
        `uvm_info("checking",$sformatf(" 1.The path does not exist top.Ripple.A = %0d",top.Ripple.A),UVM_LOW)
        end
 
- 
+**2. uvm_hdl_deposit**
       
+   Sets the given HDL path to the specified value.
+
+`import "DPI-C" function int uvm_hdl_deposit(string path, uvm_hdl_data_t value);`
+
+     if(uvm_hdl_deposit("top.Ripple.B",2)) begin
+     `uvm_info("checking",$sformatf(" After Deposit of specified value top.Ripple.B = %0d",top.Ripple.B),UVM_LOW)
+       end  else begin
+     `uvm_info("checking",$sformatf(" Value is not Deposited to the Specified path top.Ripple.B = %0d",top.Ripple.B),UVM_LOW)   
+     end
+
+
 
