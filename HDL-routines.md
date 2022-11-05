@@ -4,7 +4,8 @@ UVM provides the backdoor access sub-routines for force/release or read/deposit 
 
 Following is a list of API’s(Application programming interface) that are provided by UVM to perform various things. We can directly call these functions from the testbench and provide proper string based path as an input argument. This will automatically invoke the DPI-C(Direct programming interface) code in UVM BCL(Base class library).  
 They are seven HDL access routine function which are,  
-1. uvm_hdl_check_path  
+**1. uvm_hdl_check_path**   
+
   Checks that the given HDL path exists are not.
 
    import "DPI-C" function int uvm_hdl_check(string path);
