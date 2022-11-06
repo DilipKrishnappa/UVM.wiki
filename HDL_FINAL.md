@@ -65,17 +65,11 @@ Release used to help come out from the previous set forced value. The Example 1 
 
 **5. uvm_hdl_read**
 
-    Gets the value at the given path. 
+ Gets the value at the given path. 
                 
              import "DPI-C" function int uvm_hdl_read(string path, output uvm_hdl_data_t value);
 
-Release used to help come out from the previous set forced value. The Example 1 shown below, the uvm_hdl_release function it will release the previously forced value to the HDL specified path. here the path is **uvm_hdl_release("top.Ripple.B")** it will release the forced value '7' and take the assigned value of that particular path. if path does not exist it will return the else statement.
+Gets the value at the specified  path. The Example 1 shown below, the uvm_hdl_read function it will read the value in the specified path and display the   value of given path. here the path is **uvm_hdl_read("top.Ripple.C0",val)** it will read the value in path **top.Ripple.C0** and gives the value of that path. 
 
-         if(uvm_hdl_release("top.Ripple.B"))begin
-          `uvm_info("checking",$sformatf("After release the previous forced value it is able to take other values top.Ripple.B = 
-           %0d",top.Ripple.B),UVM_LOW)
-         end
-         else begin
-         `uvm_info("checking",$sformatf("forced value not released top.Ripple.B = %0d",top.Ripple.B),UVM_LOW)
-
-
+         uvm_hdl_read("top.Ripple.c0",val);
+       `uvm_info("checking",$sformatf(" Reading the value in the specified path top.Ripple.C0 = %0d",val),UVM_LOW)
