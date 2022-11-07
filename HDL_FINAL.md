@@ -264,14 +264,9 @@ Gets the value at the specified  path. The Example shown below, the uvm_hdl_read
 ```
 
 
-**Transcript output:**
+**Transcript output:**  
+Initially at 0ns it will check the path exist are not. if path exist it will give the path value **top.Ripple.A = 6**. Now at #10ns, checking the value of B is 5, After at 15ns the value of 'B' is deposited using  function **uvm_hdl_deposit** this function deposit the value, which we are given in the path
 
  ![hdl_7_11](https://user-images.githubusercontent.com/110412474/200256468-bbba2114-5e6c-455a-8267-189134a512df.JPG)
 
-**output waveform:**
-  ![hdl_7](https://user-images.githubusercontent.com/110412474/200256650-c114974c-6171-4b3b-98f7-f3f48b3324e1.JPG)
-
-
-
-
-
+                               Fig: Trancript output
