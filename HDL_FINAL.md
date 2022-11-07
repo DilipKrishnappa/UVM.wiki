@@ -265,7 +265,8 @@ Gets the value at the specified  path. The Example shown below, the uvm_hdl_read
 
 
 **Transcript output:**  
-Initially at 0ns it will check the path exist are not. if path exist it will give the path value **top.Ripple.A = 6**. Now at #10ns, checking the value of B is 5, After at 15ns the value of 'B' is deposited using  function **uvm_hdl_deposit** this function deposit the value, which we are given in the path
+
+Initially at 0ns it will check the path exist are not. if path exist it will give the path value **top.Ripple.A = 6**. Now at #10ns, checking the value of B is 5, After at 15ns the value of 'B' is deposited using  function **uvm_hdl_deposit** this function deposit the value, which we are given in the path **uvm_hdl_deposit("top.Ripple.B",2)**. At 30ns we use a function **uvm_hdl_read("top.Ripple.B")** it is to read the value of the path so it 30ns it will read value of 'B' is 2. then At 45ns, we force the value by using the function **uvm_hdl_force("top.Ripple.B", 7)** it will force the value '7' to the path it will remain same through the path until we call for function **uvm_hdl_release("top.Ripple.B")**.At 60ns, It will release previous value which we are forced. then the variable 'B' updated with the other values which we are passing through top module, then at 65ns, we use the function **uvm_hdl_read("top.Ripple.A")** to read the value of the path.
 
  ![hdl_7_11](https://user-images.githubusercontent.com/110412474/200256468-bbba2114-5e6c-455a-8267-189134a512df.JPG)
 
