@@ -271,3 +271,10 @@ Initially at 0ns it will check the path exist are not. if path exist it will giv
  ![hdl_7_11](https://user-images.githubusercontent.com/110412474/200256468-bbba2114-5e6c-455a-8267-189134a512df.JPG)
 
                                Fig: Trancript output
+
+**output waveform**
+
+![hdl_7](https://user-images.githubusercontent.com/110412474/200480094-cc246f83-c131-45e9-ba1a-82df68150098.JPG)
+ 
+                                Fig:output waveform of 4-bit Ripple carry adder
+ 
