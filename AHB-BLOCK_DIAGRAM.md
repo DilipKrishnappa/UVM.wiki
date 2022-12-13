@@ -8,3 +8,28 @@ The microcontroller which is based on AMBA consists of a high-performance system
 performance mostly APB is used. As both high and low performance is in the same system then bridge concept comes in the picture as shown in above figure. 
 
  Among the three AMBA protocols APB bus protocol structure requires less power and it is simplest one to design when we compare it with AHB bus protocol structure but having low performance as compared to AXI. Similarly, the AMBA AXI bus protocol consumes moderate power and will give us a better performance as com-pared with APB. Hence if we require high performance then AXI bus protocol structure is selected for the SOC designs. The AXI is Interconnect based bus, hence multiple master multiple slave simultaneously communication is possible, making it much more efficient. 
+
+# AXI READ and WRITE Channels
+
+![Untitled Diagram (18)](https://user-images.githubusercontent.com/110412474/207247642-128ec898-97c1-438b-9513-c87ee531603a.jpg)
+
+                  Fig: Read and write Channel
+
+In AXI(Advance extensible Interface bus) as the Five channels
+ 
+1. Write Address channel(AW)
+2. Write data channel(W)
+3. Write Response channel(B)
+4. Read address channel(AR)
+5. Read data channel(R)
+
+# WRITE OPERATION
+
+![Untitled Diagram (19)](https://user-images.githubusercontent.com/110412474/207251122-818af669-bc70-4f46-b432-f9facfa8c55d.jpg)
+
+                   Fig: Write operation channels.
+1. Initially the master initiate the transactions, primarily in the write Address channel(AW) we send the address from AXI-master to the AXI-slave and set some of the control signals such as AWLEN,AWSIZE,AWBURST etc.
+2. In the next channel, write data channel(W) we send the data for that address from the AXI-master to AXI-slave.
+3.Finally from the Write Response channel(B), from the slave side, if data is successfully return in the slave address than we get the write response.
+4. In the above figure we can observe that multiple write data is transferred from master to slave it depends on the burst operation. 
+
