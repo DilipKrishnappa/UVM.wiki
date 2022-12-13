@@ -41,3 +41,10 @@ In AXI(Advance extensible Interface bus) as the Five channels
 
 1.Firstly, the master-AXI send the address from which AXI-slave it want to read the data and set some of the control signal, it is done using the Read Address channel(AR).  
 2. Then finally, the AXI-slave send the data of the particular address to the AXI-master through Read data channel(R).
+
+# AXI INTERCONNECTION
+ 
+![Untitled Diagram (21)](https://user-images.githubusercontent.com/110412474/207284051-89d46658-0367-4d43-8022-831bb42d862c.jpg)
+
+                          Fig: AXI multiple master and multiple slave Interconnection
+
