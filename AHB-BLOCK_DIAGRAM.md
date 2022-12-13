@@ -28,10 +28,10 @@ In AXI(Advance extensible Interface bus) as the Five channels
 ![Untitled Diagram (19)](https://user-images.githubusercontent.com/110412474/207251122-818af669-bc70-4f46-b432-f9facfa8c55d.jpg)
 
                    Fig: Write operation channels.
-1. Initially the master initiate the transactions, primarily in the write Address channel(AW) we send the address from AXI-master to the AXI-slave and set some of the control signals such as AWLEN,AWSIZE,AWBURST etc.
-2. In the next channel, write data channel(W) we send the data for that address from the AXI-master to AXI-slave.
-3.Finally from the Write Response channel(B), from the slave side, if data is successfully return in the slave address than we get the write response.
-4. In the above figure we can observe that multiple write data is transferred from master to slave it depends on the burst operation. 
+1. Initially the master initiate the transactions, primarily in the write Address channel(AW) we send the address from AXI-master to the AXI-slave and set some of the control signals such as AWLEN,AWSIZE,AWBURST etc.  
+2. In the next channel, write data channel(W) we send the data for that address from the AXI-master to AXI-slave.  
+3.Finally from the Write Response channel(B), from the slave side, if data is successfully return in the slave address than we get the write response.  
+4. In the above figure we can observe that multiple write data is transferred from master to slave it depends on the burst operation.   
 
 # READ OPERATION
 
@@ -39,5 +39,5 @@ In AXI(Advance extensible Interface bus) as the Five channels
 
                           Fig: Read operation channels
 
-1.Firstly, the master-AXI send the address from which AXI-slave it want to read the data and set some of the control signal, it is done using the Read Address channel(AR).
+1.Firstly, the master-AXI send the address from which AXI-slave it want to read the data and set some of the control signal, it is done using the Read Address channel(AR).  
 2. Then finally, the AXI-slave send the data of the particular address to the AXI-master through Read data channel(R).
