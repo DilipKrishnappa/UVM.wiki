@@ -38,3 +38,6 @@ In AXI(Advance extensible Interface bus) as the Five channels
 ![Untitled Diagram (20)](https://user-images.githubusercontent.com/110412474/207253958-c7d5863c-e41c-4813-b95f-a3e9b8828e5a.jpg)
 
                           Fig: Read operation channels
+
+1.Firstly, the master-AXI send the address from which AXI-slave it want to read the data and set some of the control signal, it is done using the Read Address channel(AR).
+2. Then finally, the AXI-slave send the data of the particular address to the AXI-master through Read data channel(R).
