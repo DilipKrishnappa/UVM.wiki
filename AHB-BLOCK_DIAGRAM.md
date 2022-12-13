@@ -33,3 +33,8 @@ In AXI(Advance extensible Interface bus) as the Five channels
 3.Finally from the Write Response channel(B), from the slave side, if data is successfully return in the slave address than we get the write response.
 4. In the above figure we can observe that multiple write data is transferred from master to slave it depends on the burst operation. 
 
+# READ OPERATION
+
+![Untitled Diagram (20)](https://user-images.githubusercontent.com/110412474/207253958-c7d5863c-e41c-4813-b95f-a3e9b8828e5a.jpg)
+
+                          Fig: Read operation channels
